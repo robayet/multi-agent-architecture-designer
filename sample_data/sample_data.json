@@ -1,0 +1,22 @@
+{
+  "customers": [
+    {
+      "id": 1,
+      "name": "Company A",
+      "industry": "Finance",
+      "employees": 500
+    },
+    {
+      "id": 2,
+      "name": "Company B",
+      "industry": "Healthcare",
+      "employees": 1200
+    },
+    {
+      "id": 3,
+      "name": "Company C",
+      "industry": "Technology",
+      "employees": 800
+    }
+  ]
+}

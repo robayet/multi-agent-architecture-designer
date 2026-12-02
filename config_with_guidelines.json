@@ -1,0 +1,53 @@
+{
+  "project_context": "Business Process Optimization Project with Architectural Guidelines",
+  "data_sources": [
+    {
+      "name": "business_data",
+      "type": "excel",
+      "config": {
+        "file_path": "sample_data/customers.xlsx",
+        "sheet_name": "customers"
+      },
+      "enabled": true
+    },
+    {
+      "name": "requirements_docs",
+      "type": "pdf",
+      "config": {
+        "directory": "sample_data"
+      },
+      "enabled": true
+    },
+    {
+      "name": "project_documentation",
+      "type": "text",
+      "config": {
+        "directory": "input_data",
+        "file_patterns": ["*.txt", "*.md", "*.json"]
+      },
+      "enabled": true
+    }
+  ],
+  "architectural_guidelines": {
+    "directory": "input_data/itsm_data",
+    "file_patterns": ["*.pdf"],
+    "files": [
+      "How to work efficiently with change management.pdf",
+      "IT Incident Management.pdf",
+      "IT Processes - How to define Criticality Classes - Knowledge Portal.pdf",
+      "IT Processes - How to Manage Criticality Class Gaps.pdf",
+      "IT Processes - Understanding Backups_ A Guide for Service Owners - Knowledge Portal.pdf"
+    ],
+    "enabled": true
+  },
+  "stakeholders": [
+    "Business Users",
+    "IT Operations",
+    "Project Manager",
+    "Technical Lead",
+    "Enterprise Architect",
+    "Compliance Officer"
+  ],
+  "service_criticality": "High",
+  "output_dir": "output"
+}

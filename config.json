@@ -1,0 +1,155 @@
+{
+  "project_context": "Enterprise Cloud Landing Zone Reference Architecture",
+  "data_sources": [
+    {
+      "name": "project_documentation",
+      "type": "text",
+      "config": {
+        "directory": "input_data",
+        "file_patterns": ["project_overview.txt", "requirements.md"],
+        "specific_files": [
+          "project_overview.txt",
+          "requirements.md"
+        ]
+      },
+      "enabled": true,
+      "description": "Core project documentation for Requirements Analyst"
+    },
+    {
+      "name": "compliance_data",
+      "type": "text",
+      "config": {
+        "directory": "input_data/compliance",
+        "file_patterns": ["*.txt"]
+      },
+      "enabled": true,
+      "description": "Compliance and governance documents"
+    },
+    {
+      "name": "meeting_notes",
+      "type": "text",
+      "config": {
+        "directory": "input_data/meetings",
+        "file_patterns": ["*.md"]
+      },
+      "enabled": false,
+      "description": "Project meeting notes and documentation"
+    },
+    {
+      "name": "itsm_processes",
+      "type": "directory",
+      "config": {
+        "path": "input_data/itsm_data",
+        "recursive": true,
+        "include_patterns": ["*.pdf"]
+      },
+      "enabled": true,
+      "description": "ITSM processes and operational procedures"
+    },
+    {
+      "name": "confluence_pages",
+      "type": "confluence",
+      "config": {
+        "space": "Cloud",
+        "pages": [
+          "2290780156",
+          "2063077727",
+          "2039295271",
+          "2039301754",
+          "2063104224",
+          "2189764035",
+          "2261352684"
+        ],
+        "webdriver_path": "./msedgedriver"
+      },
+      "enabled": true,
+      "description": "AWS Landing Zone documentation from Confluence - ARCHY-428 Assessment"
+    }
+  ],
+  "architectural_guidelines": {
+    "directory": "input_data/architectural_guidelines",
+    "file_patterns": ["*.pdf"],
+    "files": [
+      "Application Workload Placement.pdf",
+      "Production change management.pdf",
+      "Technology Platform Portability.pdf",
+      "Cloud Service Development.pdf",
+      "Self-Service through Infrastructure as Code.pdf",
+      "Technology Platform Regional Resilience.pdf"
+    ],
+    "description": "Enterprise architectural guidelines and standards for Architecture Guidelines Agent",
+    "include_gartner_best_practices": true,
+    "focus_areas": [
+      "AWS Landing Zone architecture patterns",
+      "Cloud-native design principles",
+      "Enterprise security architecture",
+      "Workload placement strategies",
+      "Change management processes",
+      "Platform Engineering for AWS Infrastructure"
+    ],
+    "enabled": true
+  },
+  "itsm_data_sources": {
+    "directory": "input_data/itsm_data",
+    "file_patterns": ["*.pdf"],
+    "files": [
+      "How to work efficiently with change management.pdf",
+      "IT Incident Management.pdf",
+      "IT Processes - How to define Criticality Classes - Knowledge Portal.pdf",
+      "IT Processes - How to Manage Criticality Class Gaps.pdf",
+      "IT Processes - Understanding Backups_ A Guide for Service Owners - Knowledge Portal.pdf"
+    ],
+    "description": "ITSM best practices and process documentation for ITSM Expert Agent",
+    "enabled": true
+  },
+  "document_template": {
+    "template_name": "enterprise_architecture_template.md",
+    "output_format": "markdown",
+    "include_diagrams": true,
+    "include_appendices": true
+  },
+  "stakeholders": [
+    "Business Users",
+    "Application Owners",
+    "Banking Application Developers",
+    "IT Operations",
+    "Security Team",
+    "Compliance Officer",
+    "Project Manager",
+    "Product Owner",
+    "Enterprise Architect",
+    "Infrastructure Architects",
+    "Cloud Architects",
+    "Cloud Security Engineers",
+    "Cloud Operations Engineers",
+    "Cloud DevOps Engineers",
+    "Cloud Developers",
+    "Cloud Data Engineers",
+    "Cloud Data Scientists",
+    "Cloud Data Analysts",
+    "Cloud Data Visualization Engineers"
+  ],
+  "service_criticality": "Critical",
+  "output_dir": "output",
+  "llm_configuration": {
+    "default_max_tokens": 32768,
+    "default_temperature": 0.5,
+    "providers": {
+      "gemini": {
+        "model": "gemini-1.5-flash-latest",
+        "max_tokens": 32768,
+        "temperature": 0.5
+      },
+      "openrouter": {
+        "model": "meta-llama/llama-3.1-405b-instruct:free",
+        "max_tokens": 32768,
+        "temperature": 0.7
+      },
+      "ollama": {
+        "model": "llama3.1:latest",
+        "max_tokens": 8192,
+        "temperature": 0.7
+      }
+    }
+  }
+}

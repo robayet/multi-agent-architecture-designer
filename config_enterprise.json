@@ -1,0 +1,40 @@
+{
+  "project_context": "Enterprise System Modernization",
+  "data_sources": [
+    {
+      "name": "business_requirements",
+      "type": "text",
+      "config": {
+        "directory": "input_data",
+        "file_patterns": ["*.md", "*.txt"]
+      },
+      "enabled": true
+    },
+    {
+      "name": "technical_specifications",
+      "type": "pdf",
+      "config": {
+        "directory": "sample_data"
+      },
+      "enabled": true
+    },
+    {
+      "name": "current_system_data",
+      "type": "excel",
+      "config": {
+        "file_path": "sample_data/customers.xlsx",
+        "sheet_name": "Sheet1"
+      },
+      "enabled": true
+    }
+  ],
+  "stakeholders": [
+    "Business Stakeholders",
+    "Technical Architects",
+    "Security Team",
+    "Operations Team",
+    "Compliance Officer"
+  ],
+  "service_criticality": "Mission Critical",
+  "output_dir": "output"
+}

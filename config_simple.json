@@ -1,0 +1,39 @@
+{
+  "project_context": "Business Process Optimization Project",
+  "data_sources": [
+    {
+      "name": "business_data",
+      "type": "excel",
+      "config": {
+        "file_path": "sample_data/customers.xlsx",
+        "sheet_name": "customers"
+      },
+      "enabled": true
+    },
+    {
+      "name": "requirements_docs",
+      "type": "pdf",
+      "config": {
+        "directory": "sample_data"
+      },
+      "enabled": true
+    },
+    {
+      "name": "project_documentation",
+      "type": "text",
+      "config": {
+        "directory": "input_data",
+        "file_patterns": ["*.txt", "*.md", "*.json"]
+      },
+      "enabled": true
+    }
+  ],
+  "stakeholders": [
+    "Business Users",
+    "IT Operations",
+    "Project Manager",
+    "Technical Lead"
+  ],
+  "service_criticality": "High",
+  "output_dir": "output"
+}
